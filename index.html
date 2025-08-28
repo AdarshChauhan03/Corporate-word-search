@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Word Search | Executive Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Particle Background -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Animated Background Grid -->
+    <div class="bg-grid"></div>
+
+    <!-- Game Container -->
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1 class="game-title">
+                    <span class="title-corporate">CORPORATE</span>
+                    <span class="title-word">WORD</span>
+                    <span class="title-search">SEARCH</span>
+                </h1>
+                <p class="game-subtitle">Executive Challenge Edition</p>
+            </div>
+            <div class="header-controls">
+                <button class="btn-control" id="helpBtn" aria-label="Help">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </button>
+                <button class="btn-control" id="settingsBtn" aria-label="Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6"></path>
+                        <path d="M1 12h6m6 0h6"></path>
+                    </svg>
+                </button>
+                <button class="btn-control" id="leaderboardBtn" aria-label="Leaderboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                        <path d="M4 22h16"></path>
+                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Landing Screen -->
+        <div class="landing-screen" id="landingScreen">
+            <div class="landing-content">
+                <div class="landing-hero">
+                    <div class="hero-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="9" cy="9" r="2"></circle>
+                            <path d="M21 15.5c-.7-1.2-2.2-2.5-4-2.5s-3.3 1.3-4 2.5"></path>
+                        </svg>
+                    </div>
+                    <h2 class="landing-title">Executive Word Challenge</h2>
+                    <p class="landing-description">
+                        Master the corporate lexicon in this premium word search experience. 
+                        Find all business terminology hidden in the 15×15 grid before time expires!
+                    </p>
+                </div>
+                
+                <div class="landing-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">5-minute time challenge</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">12-15 corporate terms</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏆</div>
+                        <div class="feature-text">Global leaderboard</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn--primary btn--xl start-btn" id="startBtn">
+                    <span class="btn-text">START EXECUTIVE CHALLENGE</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="game-screen hidden" id="gameScreen">
+            <!-- Game Stats Panel -->
+            <div class="game-stats">
+                <div class="stat-card timer-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-label">TIME REMAINING</div>
+                        <div class="stat-value timer" id="timer">05:00</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card score-card">
+                    <div class="stat-icon">💯</div>
+                    <div class="stat-content">
+                        <div class="stat-label">CURRENT SCORE</div>
+                        <div class="stat-value score" id="score">0</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card progress-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-label">PROGRESS</div>
+                        <div class="stat-value words-found" id="wordsFound">0/12</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <button class="btn btn--secondary" id="pauseBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    PAUSE
+                </button>
+                <button class="btn btn--outline" id="newGameBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+                    </svg>
+                    NEW GAME
+                </button>
+            </div>
+
+            <!-- Main Game Area -->
+            <div class="game-main">
+                <!-- Word Grid Container -->
+                <div class="grid-section">
+                    <div class="grid-header">
+                        <h3>Find the Words</h3>
+                        <div class="grid-hint">Click and drag to select words horizontally, vertically, or diagonally</div>
+                    </div>
+                    <div class="grid-container">
+                        <div class="grid" id="gameGrid"></div>
+                        <svg class="selection-overlay" id="selectionOverlay" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+                    </div>
+                </div>
+
+                <!-- Words List Panel -->
+                <div class="words-section">
+                    <div class="words-header">
+                        <h3>Corporate Terminology</h3>
+                        <div class="words-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="words-list" id="wordsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Complete Screen -->
+        <div class="game-complete-screen hidden" id="gameCompleteScreen">
+            <div class="complete-content">
+                <div class="complete-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                </div>
+                <h2 class="complete-title" id="completeTitle">EXECUTIVE ACHIEVEMENT!</h2>
+                <p class="complete-message">You've successfully navigated the corporate terminology challenge!</p>
+                
+                <div class="complete-stats">
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="finalScore">0</div>
+                            <div class="stat-caption">Final Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="timeUsed">00:00</div>
+                            <div class="stat-caption">Time Used</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="finalWordsFound">0/12</div>
+                            <div class="stat-caption">Words Found</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="high-score-section hidden" id="highScoreInput">
+                    <div class="high-score-badge">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        NEW EXECUTIVE RECORD!
+                    </div>
+                    <p>You've earned a place on the corporate leaderboard!</p>
+                    <div class="name-input-container">
+                        <input type="text" class="form-control executive-input" id="playerName" placeholder="Enter your executive name" maxlength="25">
+                        <button class="btn btn--primary" id="saveScoreBtn">CLAIM ACHIEVEMENT</button>
+                    </div>
+                </div>
+                
+                <div class="complete-actions">
+                    <button class="btn btn--primary btn--lg" id="playAgainBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m0 0l4.64 4.36A9 9 0 0 1 18.36 18.36L23 14"></path>
+                        </svg>
+                        PLAY AGAIN
+                    </button>
+                    <button class="btn btn--secondary" id="viewLeaderboardBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                        VIEW LEADERBOARD
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    
+    <!-- Help Modal -->
+    <div class="modal hidden" id="helpModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Executive Challenge Guide</h3>
+                <button class="modal-close" id="closeHelp" aria-label="Close help">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h4>🎯 Objective</h4>
+                    <p>Master corporate terminology by finding all hidden business words in the 15×15 grid within the 5-minute time limit.</p>
+                </div>
+                <div class="help-section">
+                    <h4>🎮 How to Play</h4>
+                    <ul>
+                        <li><strong>Selection:</strong> Click and drag from the first letter to the last letter of a word</li>
+                        <li><strong>Directions:</strong> Words can be placed horizontally, vertically, or diagonally (in any direction)</li>
+                        <li><strong>Validation:</strong> Valid words will be highlighted and marked as found</li>
+                        <li><strong>Progress:</strong> Track your progress with the real-time counter</li>
+                    </ul>
+                </div>
+                <div class="help-section">
+                    <h4>💎 Scoring System</h4>
+                    <ul>
+                        <li><strong>Word Found:</strong> 100 points per corporate term discovered</li>
+                        <li><strong>Time Bonus:</strong> 10 points for each remaining second</li>
+                        <li><strong>Perfect Game:</strong> 500 bonus points for finding all words</li>
+                        <li><strong>Executive Achievement:</strong> Compete for the global leaderboard</li>
+                    </ul>
+                </div>
+                <div class="help-section">
+                    <h4>⌨️ Keyboard Shortcuts</h4>
+                    <ul>
+                        <li><strong>Spacebar:</strong> Pause/Resume game</li>
+                        <li><strong>Escape:</strong> Close modals or pause game</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal hidden" id="settingsModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Executive Preferences</h3>
+                <button class="modal-close" id="closeSettings" aria-label="Close settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Sound Effects</div>
+                            <div class="setting-description">Enable audio feedback for interactions</div>
+                        </div>
+                        <button class="btn btn--secondary setting-toggle" id="soundToggle">ON</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-label">Animations</div>
+                            <div class="setting-description">Enable visual animations and transitions</div>
+                        </div>
+                        <button class="btn btn--secondary setting-toggle" id="animToggle">ON</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal hidden" id="leaderboardModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content leaderboard-modal">
+            <div class="modal-header">
+                <h3>Executive Leaderboard</h3>
+                <button class="modal-close" id="closeLeaderboard" aria-label="Close leaderboard">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="leaderboard-container">
+                    <div class="leaderboard-table" id="leaderboardTable">
+                        <!-- Leaderboard entries populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="leaderboard-actions">
+                    <button class="btn btn--outline" id="clearLeaderboard">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        CLEAR LEADERBOARD
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Effects Container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
